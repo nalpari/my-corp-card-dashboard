@@ -7,8 +7,8 @@
 	export let transactions: Transaction[] = [];
 
 	// 날짜 기준 오름차순 정렬 (오래된 것부터)
-	$: sortedTransactions = [...transactions].sort((a, b) => 
-		new Date(a.date).getTime() - new Date(b.date).getTime()
+	$: sortedTransactions = [...transactions].sort(
+		(a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
 	);
 
 	function formatDate(dateString: string): string {
@@ -22,12 +22,12 @@
 
 	function getCategoryBadgeClass(category: string): string {
 		const categoryClasses: Record<string, string> = {
-			'식비': 'badge-primary',
-			'교통비': 'badge-secondary',
-			'사무용품': 'badge-accent',
-			'회의비': 'badge-info',
-			'기타': 'badge-ghost',
-			'미분류': 'badge-ghost'
+			식비: 'badge-primary',
+			교통비: 'badge-secondary',
+			사무용품: 'badge-accent',
+			회의비: 'badge-info',
+			기타: 'badge-ghost',
+			미분류: 'badge-ghost'
 		};
 		return categoryClasses[category] || 'badge-ghost';
 	}
@@ -54,9 +54,7 @@
 		</h2>
 
 		{#if sortedTransactions.length === 0}
-			<div class="text-center py-8 text-base-content/60">
-				거래 내역이 없습니다.
-			</div>
+			<div class="text-base-content/60 py-8 text-center">거래 내역이 없습니다.</div>
 		{:else}
 			<div class="overflow-x-auto">
 				<table class="table table-sm">

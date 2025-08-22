@@ -4,5 +4,5 @@
 
 <div class="flex flex-col items-center justify-center py-12">
 	<div class="loading loading-spinner loading-lg text-primary"></div>
-	<p class="mt-4 text-base-content/60">{message}</p>
+	<p class="text-base-content/60 mt-4">{message}</p>
 </div>

@@ -15,7 +15,7 @@ export const load: PageServerLoad = async ({ url }) => {
 		const startDate = url.searchParams.get('startDate') || undefined;
 		const endDate = url.searchParams.get('endDate') || undefined;
 		const category = url.searchParams.get('category') || undefined;
-		
+
 		const [transactions, categories] = await Promise.all([
 			getTransactions({ startDate, endDate, category }),
 			getCategories()

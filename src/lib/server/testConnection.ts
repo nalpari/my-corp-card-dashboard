@@ -13,9 +13,9 @@ export async function testNotionConnection() {
 		});
 
 		console.log('✅ Notion 데이터베이스 연결 성공!');
-		console.log('📋 데이터베이스 제목:', database.title[0]?.plain_text || '제목 없음');
+		console.log('📋 데이터베이스 제목:', (database as any).title?.[0]?.plain_text || '제목 없음');
 		console.log('\n📊 데이터베이스 속성들:');
-		
+
 		Object.entries(database.properties).forEach(([key, value]) => {
 			console.log(`  - ${key}: ${value.type}`);
 		});
@@ -27,11 +27,11 @@ export async function testNotionConnection() {
 		});
 
 		console.log(`\n📄 총 ${response.results.length}개의 항목을 찾았습니다.`);
-		
+
 		return {
 			success: true,
 			properties: Object.keys(database.properties),
-			title: database.title[0]?.plain_text || '제목 없음'
+			title: (database as any).title?.[0]?.plain_text || '제목 없음'
 		};
 	} catch (error) {
 		console.error('❌ Notion 연결 실패:', error);

@@ -3,6 +3,20 @@ import { NOTION_API_KEY, NOTION_DATABASE_ID } from '$env/static/private';
 import type { NotionTransaction, Transaction } from '$lib/types/transaction';
 import { transactionCache } from './cache';
 
+interface NotionPage {
+	id: string;
+	properties: {
+		날짜?: { date?: { start?: string } };
+		내용?: { title?: Array<{ text?: { content?: string } }> };
+		금액?: { number?: number };
+		항목?: { select?: { name?: string } };
+		비고?: { rich_text?: Array<{ text?: { content?: string } }> };
+		지출월?: { rich_text?: Array<{ text?: { content?: string } }> };
+		[key: string]: unknown;
+	};
+	[key: string]: unknown;
+}
+
 let notionClient: Client | null = null;
 
 function getNotionClient(): Client {
@@ -17,7 +31,7 @@ function getNotionClient(): Client {
 	return notionClient;
 }
 
-export function transformNotionToTransaction(notionItem: any): Transaction {
+export function transformNotionToTransaction(notionItem: NotionPage): Transaction {
 	return {
 		id: notionItem.id,
 		date: notionItem.properties.날짜?.date?.start || new Date().toISOString(),
@@ -39,7 +53,7 @@ export async function getTransactions(filters?: {
 	if (cached) {
 		return cached;
 	}
-	
+
 	try {
 		const notion = getNotionClient();
 
@@ -85,7 +99,7 @@ export async function getTransactions(filters?: {
 
 		const response = await notion.databases.query({
 			database_id: NOTION_DATABASE_ID,
-			filter,
+			filter: filter as any,
 			sorts: [
 				{
 					property: '날짜',
@@ -95,12 +109,12 @@ export async function getTransactions(filters?: {
 		});
 
 		const transactions = response.results.map((item) =>
-			transformNotionToTransaction(item as unknown as NotionTransaction)
+			transformNotionToTransaction(item as NotionPage)
 		);
-		
+
 		// 캐시에 저장
 		transactionCache.set(transactions, filters);
-		
+
 		return transactions;
 	} catch (error) {
 		console.error('Error fetching transactions from Notion:', error);
